@@ -63,6 +63,29 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      # The zero-external-requests rule is what lets this page run without a
+      # consent banner, and it is the easiest thing to break by accident — a
+      # web font pasted back in looks harmless in a diff. The CSP would block
+      # it in the browser, but silently; this fails the build instead.
+      # Anchor links (<a href="https://hermes.pklnx.space">) are navigation,
+      # not subresources, and stay allowed; so are the same-origin font
+      # preloads and the root-relative @font-face url()s.
+      - name: No external subresources in index.html
+        env:
+          # <script>, @import, a stylesheet/preconnect/dns-prefetch link, a
+          # <link> pointing off-origin, an absolute src=, or an absolute url().
+          PATTERN: '<script|@import|rel="?(stylesheet|preconnect|dns-prefetch)|<link[^>]+href="?(https?:)?//|src="?(https?:)?//|url\(.{0,2}(https?:)?//'
+        run: |
+          set -euo pipefail
+          if grep -Eiq "$PATTERN" index.html; then
+            echo "index.html references an external subresource:"
+            grep -Ein "$PATTERN" index.html
+            echo "The page must load nothing but itself — vendor the asset into fonts/ or the page"
+            echo "itself and widen the CSP in docker/nginx.conf in the same commit."
+            exit 1
+          fi
+          echo "no external subresources"
+
       # The image is pure COPY, so arm64 (typical for small VPS instances)
       # costs almost nothing to build alongside amd64. PRs build amd64 only
       # and therefore need no emulation.

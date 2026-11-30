@@ -41,6 +41,13 @@ an offering. That is a deliberate scope, not an unfinished state — see
   and the two preloaded `woff2` files (Inter, IBM Plex Mono 400). The CI smoke
   test checks the font list; a fourth request needs that list and these docs
   changed in the same commit.
+- CI enforces this. A step in `.github/workflows/docker.yml`, before the image
+  build, fails on a `<script>`, an `@import`, a
+  `stylesheet`/`preconnect`/`dns-prefetch` link, a `<link>` pointing off-origin,
+  an absolute `src=`, or an absolute `url()` in `index.html` (the same pattern
+  as `pklnx/hermes`); the smoke test additionally fails on a Google Fonts host
+  anywhere in the file, comments included. The credit URLs in CSS comments and
+  the `<a href>` to hermes pass: they are neither of those.
 
 ## File structure
 
@@ -80,8 +87,9 @@ foundation's `--pklnx-*` names and dark values** (`theme/pklnx.css`, the
 #9e99f9` (the link), `--pklnx-focus #9e99f9`, `--pklnx-star #9791f1`,
 `--pklnx-shadow-card none`, the radii `radius-m`/`radius-xl`, the `space-*`
 steps (the name is the px value), `size-control`, `size-control-l`,
-`size-icon-s`, `size-header`, `focus-width`, `focus-offset` and the two
-`--pklnx-font-*` stacks. Reuse those variables; don't hardcode colours, and take
+`size-icon-s`, `size-header`, `focus-width`, `focus-offset`,
+`--pklnx-row-font-size` (14.5 px, 16 px under `pointer: coarse`, as in the
+foundation) and the two `--pklnx-font-*` stacks. Reuse those variables; don't hardcode colours, and take
 any further token from the design system's `theme/pklnx.css` (same name, dark
 value) rather than inventing one. No Carbon token is left.
 
@@ -99,7 +107,8 @@ under it; the shell prompt `$ ls ./services` as a small Plex Mono line, kept as
 recognition (maintainer decision); under it a **Card** (`surface`,
 `radius-xl`, `shadow-card`, which is `none` on dark, 6 px inset) holding the
 service as a **List row** (`pklnx-row`, 8 px 10 px, 11 px 10 px below 40 rem,
-44 px high on a coarse pointer, gap 12 px, `radius-m`, `highlight` under the
+44 px high and its text at the foundation's 16 px `--pklnx-row-font-size` on a
+coarse pointer, gap 12 px, `radius-m`, `highlight` under the
 pointer); the footer below a `separator` hairline.
 
 Type uses the foundation's styles, set by hand in the CSS (each rule names its
@@ -336,9 +345,10 @@ broken — not that the CSP is misconfigured.
 
 ## CI
 
-Before publishing, CI builds the image, starts it with the same
-`--read-only --tmpfs /tmp` hardening the compose file uses, and asserts that it
-becomes healthy, runs as `nginx` rather than root, serves `index.html`
+Before publishing, CI checks `index.html` for external subresources (see
+"Hard rule: zero external requests"), then builds the image, starts it with the
+same `--read-only --tmpfs /tmp` hardening the compose file uses, and asserts
+that it becomes healthy, runs as `nginx` rather than root, serves `index.html`
 byte-for-byte, references exactly the two expected fonts
 (`inter-latin.woff2`, `ibm-plex-mono-400.woff2`) and delivers each
 byte-for-byte as `font/woff2` plus the `Inter-OFL.txt` and `OFL-IBMPlex.txt`

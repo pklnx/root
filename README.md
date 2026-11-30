@@ -31,27 +31,26 @@ The page says very little on purpose:
 
 | Element   | Text                                            |
 |-----------|-------------------------------------------------|
-| Header    | logo mark · `Infrastructure & cloud engineering` |
-| Wordmark  | `pklnx★space`                                   |
-| Tagline   | `Infrastructure & cloud engineering.`           |
-| Services  | `$ ls ./services` → `hermes` · `Mail server` · `hermes.pklnx.space` |
+| Header    | lockup `pklnx★space`                            |
+| Title     | `Infrastructure & cloud engineering.`           |
+| Services  | section header `Services` → `hermes` · `Mail server` · `hermes.pklnx.space` |
 | Footer    | `pklnx.space`                                   |
 
-The tagline appears three times in the source: as the header eyebrow, visibly in
-`<p class="tagline">` and in `<meta name="description">`. Change all three.
+The title appears twice in the source: visibly in `<h1 class="title">` and in
+`<meta name="description">`. Change both.
 
 The service list names private services on the domain — it is a directory, not an offering.
 That distinction is what keeps the page out of § 5 DDG's imprint duty; see "Legal".
 
 ## Design
 
-Dark, quiet and rounded, in the pklnx.space brand: a header bar with the logo mark, the
-wordmark set large, and the service as a list row on a card, under a small
-`$ ls ./services` prompt kept as a nod to the earlier terminal look.
+Dark, quiet and restrained, in the pklnx.space brand: a header bar with the logo lockup,
+the title, and the service as a list row on a card under a `Services` section header in the
+style of the design system's List. The content starts right under the header on every width.
 
 The brand is the [pklnx design system](https://github.com/pklnx/design-system), the
 foundation of its release 0.4.0: dark grounds and surfaces, an indigo accent, Inter for
-text and IBM Plex Mono for the wordmark and code. The page takes its look from there
+text and IBM Plex Mono for the wordmark and host names. The page takes its look from there
 (tokens, type styles, radii, spacing, logo, and the look of the library's Card, List and
 AppHeader) and nothing else: no CSS file, no React components, no script — the look is
 reproduced in the page's own inline CSS. Copy and tone stay this page's own; the design
@@ -60,13 +59,14 @@ system's voice for client-facing business copy does not apply to a private name 
 
 ### The logo
 
-The wordmark is `pklnx`, a four-pointed star standing in for the dot, and `space`, in IBM
-Plex Mono SemiBold. The mark in the header is three stacked plates; the favicon is the same
-plates in white on an indigo tile. All are the design system's current dark logo files
-(`pklnx-wordmark-dark.svg`, `pklnx-mark-dark.svg`, `pklnx-favicon.svg`), inline SVG paths
-taken unchanged, so the logo renders identically before, after and without the webfont.
-They are coloured through two CSS classes, `.ink` (`--pklnx-text`) and `.star`
-(`--pklnx-star`), never with hardcoded fills. The favicon is inlined as a `data:` URI.
+The header holds the lockup: the mark (three stacked plates) in front of the wordmark,
+`pklnx`, a four-pointed star standing in for the dot, and `space`, in IBM Plex Mono
+SemiBold. It is 24 px high, so its letters sit at the AppHeader's brand size. The favicon is
+the same plates in white on an indigo tile. Both are the design system's current dark logo
+files (`pklnx-lockup-dark.svg`, `pklnx-favicon.svg`), inline SVG paths taken unchanged, so
+the logo renders identically before, after and without the webfont. They are coloured
+through two CSS classes, `.ink` (`--pklnx-text`) and `.star` (`--pklnx-star`), never with
+hardcoded fills. The favicon is inlined as a `data:` URI.
 
 ### Tokens
 
@@ -79,28 +79,31 @@ pointer), `--pklnx-separator` (header and footer hairlines), `--pklnx-text #f5f5
 #9e99f9`, `--pklnx-star #9791f1`, `--pklnx-shadow-card` (none on dark), the radii, the
 `space-*` steps, a few sizes and the two `--pklnx-font-*` stacks. Reuse those instead of
 hardcoding values; take any further one from the design system's `theme/pklnx.css` (dark
-value) rather than inventing it. `--pklnx-star` appears in exactly two places: the logo and
-the `$` sigil. The link takes `--pklnx-accent`.
+value) rather than inventing it. `--pklnx-star` appears only in the logo (the lockup's plates
+and its star). The link takes `--pklnx-accent`.
 
 Contrast (WCAG): text 15.63:1 on the ground, 12.80 on the card, 10.58 on a hovered row;
-secondary text 7.61 / 6.24 / 5.16; the accent link 6.79 / 5.56 / 4.60; the focus ring the
+secondary text (the section header, the role, the footer) 7.61 / 6.24 / 5.16; the accent link 6.79 / 5.56 / 4.60; the focus ring the
 same as the accent, against 3:1 needed; the star 6.19 on the ground.
 
-Type follows the foundation's styles: body `pklnx-body`, tagline `pklnx-body-large`, eyebrow
-`pklnx-footnote`, the service row `pklnx-row` (14.5 px, 16 px on a touch screen, through the
-foundation's `--pklnx-row-font-size`) with its role as the second line in
-`pklnx-footnote`, host, prompt and footer `pklnx-code`. Inter for prose and labels, IBM Plex
-Mono for host names, code and the prompt. The card has the foundation's `radius-xl`, the row
+Type follows the foundation's styles: body `pklnx-body`, the title `pklnx-large-title`
+(Inter 700, 44 px, 36 px on a phone — the foundation's largest title, no display type), the
+section header the List's (`pklnx-footnote` at weight 700 in
+`text-secondary`, 6 px above the card, its left edge in line with the row text), the service
+row `pklnx-row` in Inter (14.5 px, 16 px on a touch screen, through the foundation's
+`--pklnx-row-font-size`) with its role as the second line in `pklnx-footnote`, host and
+footer `pklnx-code`. Inter for everything but host names; IBM Plex Mono only for host names
+(`hermes.pklnx.space`, `pklnx.space`). The service's name, `hermes`, is a name, not a host,
+so it is Inter. The card has the foundation's `radius-xl`, the row
 `radius-m`, the List's padding and the `highlight` under the pointer; focus is the
 library's 2 px ring in the focus colour, inside the row. The icon is a Carbon icon, filled in
 `currentColor`.
 
-Nothing on the page moves. The header eyebrow is dropped below 40 rem, where it is a squeeze
-beside the mark and the tagline says the same thing one row below anyway.
+Nothing on the page moves.
 
 Earlier drafts (a centred variant, a grid-backdrop one, the JetBrains Mono version with a
-blinking caret, the Space Mono version in orange and the Carbon G100 terminal version in IBM
-Plex) are no longer in the working tree but remain reachable through the git history.
+blinking caret, the Space Mono version in orange, the Carbon G100 terminal version in IBM
+Plex, and the console version with shell prompts and the big wordmark as hero) are no longer in the working tree but remain reachable through the git history.
 
 ## Typeface
 
@@ -108,9 +111,9 @@ Two faces from the design system, both served from this origin out of `fonts/` �
 `fonts.googleapis.com`, which would hand every visitor's IP address to a third party and
 cost the site its consent-free operation:
 
-- **Inter** (variable, one latin file for every weight) for language: eyebrow, tagline, the
-  service's role.
-- **IBM Plex Mono** (400) for host names, the prompt and the footer.
+- **Inter** (variable, one latin file for every weight) for language: the title, the
+  section header, the service's name and role.
+- **IBM Plex Mono** (400) for host names only: the service's host and the footer.
 
 > Inter — Copyright 2016 The Inter Project Authors, <https://github.com/rsms/inter>,
 > licensed under the SIL Open Font License 1.1.

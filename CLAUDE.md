@@ -6,8 +6,8 @@ Auto-loaded by Claude Code at the start of each session.
 ## Project
 
 A static **single-page "business card" site** for the private domain
-**`pklnx.space`** — wordmark, one-line tagline, a short list of the private
-services running on the domain, footer. Nothing else.
+**`pklnx.space`** — the logo in the header, a one-line title, a short list of
+the private services running on the domain, footer. Nothing else.
 
 The site is private, not commercial: it advertises nothing, sells nothing and
 collects nothing. The service list is a directory of the owner's own hosts, not
@@ -66,7 +66,7 @@ LICENSE             Proprietary, all rights reserved
 
 **The brand is the pklnx design system** (`pklnx/design-system`), its
 **foundation** of 0.4.0: the iCloud-like look with an indigo accent, Inter for
-text, IBM Plex Mono for the wordmark and code. The page takes its *look* from
+text, IBM Plex Mono for the wordmark and host names. The page takes its *look* from
 there (tokens, type styles, radii, spacing, logo, the look of the library's Card,
 List and AppHeader) and nothing else: no CSS file, no React components, no JS —
 the look is reproduced in the page's own inline CSS. The design system's voice
@@ -102,59 +102,76 @@ foundation's `accent-hover` is not used), so these are all the pairs.
 
 The page, top to bottom: an AppHeader-like bar (`size-header` high, a
 `separator` hairline below, not sticky, not translucent — nothing scrolls under
-it) with the mark and the eyebrow; the wordmark set large with the tagline
-under it; the shell prompt `$ ls ./services` as a small Plex Mono line, kept as
-recognition (maintainer decision); under it a **Card** (`surface`,
+it) holding the lockup alone; the title; the section header `Services` in the
+List's section-header style; under it a **Card** (`surface`,
 `radius-xl`, `shadow-card`, which is `none` on dark, 6 px inset) holding the
 service as a **List row** (`pklnx-row`, 8 px 10 px, 11 px 10 px below 40 rem,
 44 px high and its text at the foundation's 16 px `--pklnx-row-font-size` on a
 coarse pointer, gap 12 px, `radius-m`, `highlight` under the
-pointer); the footer below a `separator` hairline.
+pointer); the footer below a `separator` hairline. The content starts right
+under the header on every width (`main` is not centred): a title and one card
+need no centring, a phone does not open on a band of empty ground, and the page
+reads the same as `pklnx/hermes`.
+
+Maintainer decisions of 2026-11-30 behind this layout: the console metaphor
+(the shell prompt `$ ls ./services`) is gone, the section header replaces it;
+the big wordmark hero is gone, the header carries the lockup instead; the
+eyebrow is gone, it only repeated the title; the look aims to be serious and
+restrained — no oversized display type.
 
 Type uses the foundation's styles, set by hand in the CSS (each rule names its
-style in a comment): body `pklnx-body`, tagline `pklnx-body-large` in
-`text-secondary`, eyebrow `pklnx-footnote`, the service's name at the row's size
-in Plex Mono and its role as the row's second line (`pklnx-footnote`,
-`text-secondary`), the host where the List puts its count (`pklnx-code` in
-`accent`), the prompt and the footer `pklnx-code` in `text-secondary` with the
-`$` in `star`. Per the maintainer's decision: **Inter for prose and labels, IBM
-Plex Mono for host names, code values and the prompts.** Sentence case, never
-all caps. Focus is the library's 2 px `--pklnx-focus` ring: inside the row,
-as the List draws it. The icon is the Carbon Launch icon (32 grid, filled,
-`currentColor`) at 16 px next to the host, kept from the earlier design.
+style in a comment): body `pklnx-body`; the title `pklnx-large-title` (Inter
+700, 44 px, 36 px below 40 rem, line height 1.08, tracking −0.03em, in `text`,
+at most 20ch wide and balanced, an `<h1>`) — the largest title style the
+foundation has, and still a title, not display type; the section header the
+List's (`pklnx-footnote` at weight 700 in `text-secondary`, an `<h2>`; padding
+0 16 px 6 px, so it sits 6 px above the card and its left edge lines up with the
+row text: the card's 6 px inset plus the row's 10 px); the service's name at the
+row's size in Inter (`pklnx-row`; a service name, not a host) and its role as the
+row's second line (`pklnx-footnote`, `text-secondary`); the host where the List
+puts its count (`pklnx-code` in `accent`); the footer `pklnx-code` in
+`text-secondary`. Per the maintainer's decision (2026-11-30): **IBM Plex Mono
+only for host names** (`hermes.pklnx.space`, `pklnx.space`, the footer
+included); everything else is Inter. Sentence case, never all caps. Focus is
+the library's 2 px `--pklnx-focus` ring: inside the row, as the List draws it.
+The icon is the Carbon Launch icon (32 grid, filled, `currentColor`) at 16 px
+next to the host, kept from the earlier design.
 
-`--pklnx-star` appears in exactly two places: the logo (the wordmark's star and
-the whole mark, which the design system draws flat in the star colour) and the
-`$` sigil. The link uses `--pklnx-accent`.
+`--pklnx-star` appears only in the logo: the lockup's plates, which the design
+system draws flat in the star colour, and its wordmark's star. The link uses
+`--pklnx-accent`. The section header is `text-secondary` on ground (7.61:1,
+already in the list above).
 
-**The logo is inline SVG, not text.** The wordmark (`pklnx`, a star as the dot,
-`space`, IBM Plex Mono SemiBold) and the mark (three stacked plates) are the
-design system's current dark logo files, `pklnx-wordmark-dark.svg` and
-`pklnx-mark-dark.svg` in `project/assets/Logos/`, paths unchanged, so they
-render the same with or without the webfont. Their fills come only from the
-`.ink` (`--pklnx-text`) and `.star` (`--pklnx-star`) classes; the file's ink
-`#f4f4f4` becomes the foundation's `#f5f5f7`. Do not retype the wordmark as live
-text or redraw the paths by hand. The wordmark's clamp
-(`clamp(236px, 65vw, 691px)`) keeps the letters at the height the earlier
-wordmark had, the scale `pklnx/hermes` sets its wordmark at. The favicon is
-`pklnx-favicon.svg` as a `data:` URI; `theme-color` is the ground.
+**The logo is inline SVG, not text.** The header holds the design system's
+current dark lockup, `pklnx-lockup-dark.svg` in `project/assets/Logos/`: the
+mark (three stacked plates) in front of the wordmark (`pklnx`, a star as the
+dot, `space`, IBM Plex Mono SemiBold), paths unchanged, so it renders the same
+with or without the webfont. It is 24 px high (about 150 px wide): its wordmark
+then sets the letters at about 18 px, the size the AppHeader gives its brand
+(`pklnx-wordmark`, 17 px), the same height `pklnx/hermes` uses. Its fills come
+only from the `.ink` (`--pklnx-text`) and `.star` (`--pklnx-star`) classes; the
+file's ink `#f4f4f4` becomes the foundation's `#f5f5f7`. It is an image
+(`role="img"`, `aria-label="pklnx.space"`), not a link: this page is
+pklnx.space. Do not retype the wordmark as live text or redraw the paths by hand.
+The favicon is `pklnx-favicon.svg` as a `data:` URI; `theme-color` is the
+ground.
 
 One thing that looks optional and is not: `header, main, footer { min-width: 0 }`
 keeps the grid items from widening the page past a phone viewport — without it
-the header eyebrow alone produces a horizontal scrollbar. That eyebrow is hidden
-below 40 rem, where it squeezes the mark and only repeats the tagline. Nothing on
-the page animates.
+an unbreakable line such as the service's host can produce a horizontal
+scrollbar. Nothing on the page animates.
 
 Earlier drafts (a centred variant, one with a gradient grid backdrop, the
 JetBrains Mono version with a blinking caret, the Space Mono version in orange,
-and the Carbon G100 terminal version in IBM Plex) are out of the working tree
+the Carbon G100 terminal version in IBM Plex, and the console version with shell
+prompts and the big `pklnx★space` wordmark as hero) are out of the working tree
 but reachable through the git history.
 
 ## Typeface
 
 The page is set in **Inter** (variable, one latin file for every weight:
-eyebrow, tagline, the service's role) and **IBM Plex Mono** 400 (prompt, service
-name, host, footer), the foundation's two faces, both served from this origin
+the title, section header, the service's name and role) and **IBM Plex
+Mono** 400 (host names only: the service's host and the footer), the foundation's two faces, both served from this origin
 out of `fonts/`. Loading them from Google Fonts would leak every visitor's IP to
 a third party and break the consent-free operation — that is why
 `font-src 'self'` is in the CSP.
@@ -183,14 +200,13 @@ The page says very little on purpose:
 
 | Element  | Text                                                    |
 |----------|---------------------------------------------------------|
-| Header   | logo mark · eyebrow `Infrastructure & cloud engineering` |
-| Wordmark | `pklnx★space` (inline SVG)                              |
-| Tagline  | `Infrastructure & cloud engineering.`                   |
-| Services | `$ ls ./services` → `hermes` · `Mail server` · `hermes.pklnx.space` |
+| Header   | lockup `pklnx★space` (inline SVG)                       |
+| Title    | `Infrastructure & cloud engineering.`                   |
+| Services | section header `Services` → `hermes` · `Mail server` · `hermes.pklnx.space` |
 | Footer   | `pklnx.space`                                           |
 
-The tagline appears **three times** in the source: as the header eyebrow, visibly
-in `<p class="tagline">` and in `<meta name="description">`. Change all three.
+The title appears **twice** in the source: visibly in `<h1 class="title">` and
+in `<meta name="description">`. Change both.
 
 The service list is a directory of the domain's own private hosts. Rows may be
 added the same way, but see "Content & legal rules" before adding anything that

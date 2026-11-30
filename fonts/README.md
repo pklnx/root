@@ -31,8 +31,8 @@ is the design system's, byte for byte.
 
 | File                      | Face                                  | Used for                                       |
 |---------------------------|---------------------------------------|------------------------------------------------|
-| `inter-latin.woff2`       | Inter, variable (weights 100 to 900), latin | eyebrow, tagline, the service's role       |
-| `ibm-plex-mono-400.woff2` | IBM Plex Mono Regular                 | `$ ls ./services`, service name, host, footer  |
+| `inter-latin.woff2`       | Inter, variable (weights 100 to 900), latin | title, section header, the service's name and role |
+| `ibm-plex-mono-400.woff2` | IBM Plex Mono Regular                 | host names only: the service's host, footer    |
 | `Inter-OFL.txt`           | licence for Inter                     |                                                |
 | `OFL-IBMPlex.txt`         | licence for IBM Plex Mono             |                                                |
 

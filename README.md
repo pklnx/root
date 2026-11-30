@@ -87,7 +87,8 @@ secondary text 7.61 / 6.24 / 5.16; the accent link 6.79 / 5.56 / 4.60; the focus
 same as the accent, against 3:1 needed; the star 6.19 on the ground.
 
 Type follows the foundation's styles: body `pklnx-body`, tagline `pklnx-body-large`, eyebrow
-`pklnx-footnote`, the service row `pklnx-row` with its role as the second line in
+`pklnx-footnote`, the service row `pklnx-row` (14.5 px, 16 px on a touch screen, through the
+foundation's `--pklnx-row-font-size`) with its role as the second line in
 `pklnx-footnote`, host, prompt and footer `pklnx-code`. Inter for prose and labels, IBM Plex
 Mono for host names, code and the prompt. The card has the foundation's `radius-xl`, the row
 `radius-m`, the List's padding and the `highlight` under the pointer; focus is the
@@ -208,13 +209,16 @@ A few decisions that need explaining in operation:
   records everything except `$remote_addr`. The error log is the exception: nginx always
   stamps the client IP into it and offers no way to format that away.
 
-Before publishing, CI builds the image, starts it with the same `--read-only --tmpfs /tmp`
-hardening the compose file uses, and checks that it becomes healthy, runs as `nginx` rather
-than root, serves `index.html` byte-for-byte, references exactly the two expected fonts and
-delivers each byte-for-byte as `font/woff2` alongside both OFL licence texts, answers `/healthz` with a 200, sends the
-CSP, and answers everything else with a 404. It also fails if a Google Fonts host reappears
-in `index.html`. Pull requests run the same build and smoke test but push nothing, so a
-broken image never reaches the registry.
+Before publishing, CI checks `index.html` for external subresources (a `<script>`, an
+`@import`, a stylesheet/preconnect/dns-prefetch link, an off-origin `<link>`, an absolute
+`src=` or `url()`), the same static check as `pklnx/hermes`, and only then builds the image,
+starts it with the same `--read-only --tmpfs /tmp` hardening the compose file uses, and
+checks that it becomes healthy, runs as `nginx` rather than root, serves `index.html`
+byte-for-byte, references exactly the two expected fonts and delivers each byte-for-byte as
+`font/woff2` alongside both OFL licence texts, answers `/healthz` with a 200, sends the CSP,
+and answers everything else with a 404. It also fails if a Google Fonts host reappears in
+`index.html`. Pull requests run the same build and smoke test but push nothing, so a broken
+image never reaches the registry.
 
 ### Reverse proxy examples
 

@@ -13,9 +13,10 @@ No license or other rights are granted, whether by implication, estoppel, or
 otherwise. All rights not expressly granted in writing are reserved.
 
 Third-party material, excluded from the above: the files in fonts/ are
-IBM Plex Mono and IBM Plex Sans, Copyright 2017 IBM Corp., Reserved Font Name
-"Plex" (https://github.com/IBM/plex), licensed under the SIL Open Font License,
-Version 1.1. Their terms are those of fonts/OFL-IBMPlex.txt, not of this
-license.
+Inter, Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter),
+and IBM Plex Mono, Copyright 2017 IBM Corp., Reserved Font Name "Plex"
+(https://github.com/IBM/plex), both licensed under the SIL Open Font License,
+Version 1.1. Their terms are those of fonts/Inter-OFL.txt and
+fonts/OFL-IBMPlex.txt, not of this license.
 
 The software and content are provided "as is", without warranty of any kind.

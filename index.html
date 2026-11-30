@@ -5,27 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>pklnx.space</title>
 <meta name="description" content="pklnx — Infrastructure &amp; cloud engineering">
-<meta name="theme-color" content="#161616">
+<meta name="theme-color" content="#1c1c1e">
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23161616'/%3E%3Cpath%20fill='%23f4f4f4'%20d='M5.5%2024.5%20L5.5%2051.5%20L58.5%2051.5%20L58.5%2024.5%20L51.5%2024.5%20L51.5%2044.5%20L12.5%2044.5%20L12.5%2024.5%20Z'/%3E%3Cpath%20fill='%23a56eff'%20d='M30.2%2013%20L33.8%2013%20L37.1%2022.9%20L47%2026.2%20L47%2029.8%20L37.1%2033.1%20L33.8%2043%20L30.2%2043%20L26.9%2033.1%20L17%2029.8%20L17%2026.2%20L26.9%2022.9%20Z'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%20role='img'%20aria-label='pklnx.space'%3E%3Ctitle%3Epklnx.space%3C/title%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%237a74e3'/%3E%3Cg%20transform='translate(8%208)%20scale(0.75)'%3E%3Cpath%20fill='%23ffffff'%20d='M32.54%206.93%20L58.54%2019.93%20A1.2%201.2%200%200%201%2058.54%2022.07%20L32.54%2035.07%20A1.2%201.2%200%200%201%2031.46%2035.07%20L5.46%2022.07%20A1.2%201.2%200%200%201%205.46%2019.93%20L31.46%206.93%20A1.2%201.2%200%200%201%2032.54%206.93%20Z'/%3E%3Cpath%20fill='%23ffffff'%20d='M12.08%2027.62%20L5.46%2030.93%20A1.2%201.2%200%200%200%205.46%2033.07%20L31.46%2046.07%20A1.2%201.2%200%200%200%2032.54%2046.07%20L58.54%2033.07%20A1.2%201.2%200%200%200%2058.54%2030.93%20L51.92%2027.62%20L33.43%2036.86%20A3.2%203.2%200%200%201%2030.57%2036.86%20Z'/%3E%3Cpath%20fill='%23ffffff'%20d='M12.08%2038.62%20L5.46%2041.93%20A1.2%201.2%200%200%200%205.46%2044.07%20L31.46%2057.07%20A1.2%201.2%200%200%200%2032.54%2057.07%20L58.54%2044.07%20A1.2%201.2%200%200%200%2058.54%2041.93%20L51.92%2038.62%20L33.43%2047.86%20A3.2%203.2%200%200%201%2030.57%2047.86%20Z'/%3E%3C/g%3E%3C/svg%3E">
 
 <!-- Both typefaces are served from this origin, never from Google Fonts (CI
      fails on that host name anywhere in this file, comments included):
      an external font request would hand the visitor's IP to a third party and
-     cost the site its consent-free operation. All three files are preloaded:
-     each is on screen in the first viewport, and without the hint the browser
-     only finds them once it has parsed the CSS that asks for them, which is one
+     cost the site its consent-free operation. Both files are preloaded: each
+     is on screen in the first viewport, and without the hint the browser only
+     finds them once it has parsed the CSS that asks for them, which is one
      swap-flash per file. Keep this list and the @font-face rules below in step;
      a preload nobody uses is a wasted download. -->
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/ibm-plex-mono-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  /* IBM Plex Mono and IBM Plex Sans — © 2017 IBM Corp., Reserved Font Name
-     "Plex", https://github.com/IBM/plex
+  /* Inter — Copyright 2016 The Inter Project Authors, https://github.com/rsms/inter
+     SIL Open Font License 1.1, shipped alongside at /fonts/Inter-OFL.txt.
+     The variable latin file (weights 100 to 900) of @fontsource-variable/inter
+     5.3.0, as the pklnx design system 0.4.0 ships it, unmodified; the
+     unicode-range is the design system's. See fonts/README.md. */
+  @font-face {
+    font-family: "Inter";
+    src: url("/fonts/inter-latin.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+                   U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+                   U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+
+  /* IBM Plex Mono — © 2017 IBM Corp., Reserved Font Name "Plex",
+     https://github.com/IBM/plex
      SIL Open Font License 1.1, shipped alongside at /fonts/OFL-IBMPlex.txt.
-     IBM's own Latin1 split files, unmodified (the Reserved Font Name rules out
-     subsetting them ourselves); see fonts/README.md. */
+     IBM's own Latin1 split file, unmodified (the Reserved Font Name rules out
+     subsetting it ourselves); see fonts/README.md. */
   @font-face {
     font-family: "IBM Plex Mono";
     src: url("/fonts/ibm-plex-mono-400.woff2") format("woff2");
@@ -34,83 +49,94 @@
     font-display: swap;
   }
 
-  @font-face {
-    font-family: "IBM Plex Mono";
-    src: url("/fonts/ibm-plex-mono-600.woff2") format("woff2");
-    font-weight: 600;
-    font-style: normal;
-    font-display: swap;
-  }
-
-  @font-face {
-    font-family: "IBM Plex Sans";
-    src: url("/fonts/ibm-plex-sans-400.woff2") format("woff2");
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-  }
-
-  /* Tokens from the pklnx.space design system (Carbon v11, G100 theme),
-     under their Carbon names and values. Only the ones this page uses. */
+  /* Tokens of the pklnx design system's foundation (0.4.0, theme/pklnx.css),
+     under their --pklnx-* names and DARK values, only the ones this page uses.
+     The page is dark only: no light values, no prefers-color-scheme switch.
+     Contrast on ground / surface / highlight over surface (WCAG):
+     text 15.63 / 12.80 / 10.58, text-secondary 7.61 / 6.24 / 5.16,
+     accent and focus 6.79 / 5.56 / 4.60, star 6.19 on ground. */
   :root {
-    --background:         #161616;
-    --background-hover:   rgba(141, 141, 141, 0.16);  /* service row hover */
-    --border-subtle-00:   #393939;  /* rules: header, footer, service list */
-    --text-primary:       #f4f4f4;  /* wordmark, service names, prompt */
-    --text-secondary:     #c6c6c6;  /* every dimmed text, 12 px included: 10.6:1 */
-    --link-primary:       #be95ff;  /* host links: 7.7:1 */
-    --link-primary-hover: #d4bbff;
-    --focus:              #ffffff;
-    --star:               #a56eff;  /* the star, the $ sigil; never a control */
+    color-scheme: dark;
 
-    --spacing-02: 0.25rem;
-    --spacing-03: 0.5rem;
-    --spacing-04: 0.75rem;
-    --spacing-05: 1rem;
-    --spacing-06: 1.5rem;
-    --spacing-07: 2rem;
-    --spacing-09: 3rem;
-    --spacing-10: 4rem;
-    --spacing-11: 5rem;
+    --pklnx-ground:         #1c1c1e;
+    --pklnx-surface:        #2c2c2e;  /* the service list's card */
+    --pklnx-highlight:      rgba(255, 255, 255, 0.06);  /* row under the pointer */
+    --pklnx-separator:      rgba(255, 255, 255, 0.09);  /* header and footer hairlines */
+    --pklnx-text:           #f5f5f7;
+    --pklnx-text-secondary: #adadb2;
+    --pklnx-accent:         #9e99f9;  /* the host link */
+    --pklnx-focus:          #9e99f9;
+    --pklnx-star:           #9791f1;  /* the logo, the $ sigil; never a control */
+    --pklnx-shadow-card:    none;     /* dark: the surface alone sets the card apart */
 
-    /* Carbon's stacks: the self-hosted faces first, system fonts behind them
-       for the moment before they load (font-display: swap). */
-    --font-mono: "IBM Plex Mono", "Menlo", "DejaVu Sans Mono",
-                 "Bitstream Vera Sans Mono", Courier, monospace;
-    --font-sans: "IBM Plex Sans", system-ui, -apple-system, BlinkMacSystemFont,
-                 ".SFNSText-Regular", sans-serif;
+    --pklnx-radius-m:  10px;
+    --pklnx-radius-xl: 16px;
+
+    --pklnx-space-4:  4px;
+    --pklnx-space-6:  6px;
+    --pklnx-space-8:  8px;
+    --pklnx-space-10: 10px;
+    --pklnx-space-12: 12px;
+    --pklnx-space-16: 16px;
+    --pklnx-space-24: 24px;
+    --pklnx-space-32: 32px;
+    --pklnx-space-40: 40px;
+    --pklnx-space-60: 60px;
+
+    --pklnx-size-control: 36px;
+    --pklnx-size-control-l: 44px;
+    --pklnx-size-icon-s:  16px;
+    --pklnx-size-header:  56px;
+    --pklnx-focus-width:  2px;
+    --pklnx-focus-offset: 2px;
+
+    /* The self-hosted faces first, system fonts behind them for the moment
+       before they load (font-display: swap). */
+    --pklnx-font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont,
+                       "Segoe UI", Roboto, sans-serif;
+    --pklnx-font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  }
+
+  /* The foundation's compact layout (max-width: 640px). */
+  @media (max-width: 40rem) {
+    :root { --pklnx-size-header: 54px; }
   }
 
   * { box-sizing: border-box; }
 
   html, body { margin: 0; padding: 0; }
 
+  /* pklnx-body */
   body {
     min-height: 100vh;
     min-height: 100svh;
     display: grid;
     grid-template-rows: auto 1fr auto;
-    gap: var(--spacing-09);
-    padding: var(--spacing-07) var(--spacing-05);
-    background: var(--background);
-    color: var(--text-primary);
-    font-family: var(--font-sans);
-    font-size: 1rem;
-    line-height: 1.5;
+    gap: var(--pklnx-space-40);
+    padding: 0 var(--pklnx-space-16) var(--pklnx-space-32);
+    background: var(--pklnx-ground);
+    color: var(--pklnx-text);
+    font-family: var(--pklnx-font-sans);
+    font-size: 15px;
+    line-height: 1.45;
+    letter-spacing: -0.005em;
     -webkit-text-size-adjust: 100%;
   }
 
-  /* Carbon's grid: 16 px page margin on a phone, 32 px from the md breakpoint. */
-  @media (min-width: 42rem) {
-    body { padding: var(--spacing-09) var(--spacing-07); }
+  /* 16 px page margin on a phone, 32 px from the compact breakpoint up. */
+  @media (min-width: 40.0625rem) {
+    body {
+      gap: var(--pklnx-space-60);
+      padding: 0 var(--pklnx-space-32) var(--pklnx-space-40);
+    }
   }
 
   a { color: inherit; text-decoration: none; }
 
-  /* Carbon focus: 2 px inside, white on the dark theme. */
+  /* The library's focus ring: 2 px focus colour. */
   a:focus-visible {
-    outline: 2px solid var(--focus);
-    outline-offset: -2px;
+    outline: var(--pklnx-focus-width) solid var(--pklnx-focus);
+    outline-offset: var(--pklnx-focus-offset);
   }
 
   /* Grid items default to min-width: auto, so a single unbreakable row — the
@@ -118,30 +144,32 @@
      phone a horizontal scrollbar. */
   header, main, footer { min-width: 0; }
 
-  /* Every logo path takes its color from here, so the tokens stay the single
-     source. Text and bracket in text-primary, the star in star. */
-  .ink  { fill: var(--text-primary); }
-  .star { fill: var(--star); }
+  /* Every logo path takes its colour from here, so the tokens stay the single
+     source. Wordmark text in text, the star and the mark in star. */
+  .ink  { fill: var(--pklnx-text); }
+  .star { fill: var(--pklnx-star); }
 
   /* --- Header ------------------------------------------------------------ */
 
+  /* The AppHeader's bar: size-header high, a separator hairline below. Not
+     sticky and not translucent: nothing scrolls under it on a page this short. */
   header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--spacing-06);
-    padding-bottom: var(--spacing-05);
-    border-bottom: 1px solid var(--border-subtle-00);
+    gap: var(--pklnx-space-12);
+    min-height: var(--pklnx-size-header);
+    border-bottom: 1px solid var(--pklnx-separator);
   }
 
   .mark { display: block; width: 32px; height: 32px; }
 
-  /* label-01 */
+  /* pklnx-footnote */
   .eyebrow {
-    font-size: 0.75rem;
-    line-height: 1.33333;
-    letter-spacing: 0.32px;
-    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.45;
+    letter-spacing: 0;
+    color: var(--pklnx-text-secondary);
     white-space: nowrap;
   }
 
@@ -157,142 +185,170 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: var(--spacing-10);
+    gap: var(--pklnx-space-40);
     max-width: 50rem;
   }
 
-  @media (min-width: 42rem) {
-    main { gap: var(--spacing-11); }
+  @media (min-width: 40.0625rem) {
+    main { gap: var(--pklnx-space-60); }
   }
 
-  .hero { display: flex; flex-direction: column; gap: var(--spacing-07); }
+  .hero { display: flex; flex-direction: column; gap: var(--pklnx-space-24); }
 
   h1 { margin: 0; line-height: 0; }
 
   /* The wordmark is the logo itself, drawn as paths, so it looks the same
-     whether or not the webfont has arrived. It scales with the viewport and
-     stops at 786 px, where it already fills a laptop's first screen. */
+     whether or not the webfont has arrived. It scales with the viewport; the
+     clamp keeps the letters at the height they had in the earlier wordmark
+     (1.0987 px per unit), the same scale the hermes wordmark uses. */
   .wordmark {
     display: block;
-    width: clamp(269px, 74vw, 786px);
+    width: clamp(236px, 65vw, 691px);
     max-width: 100%;
     height: auto;
   }
 
-  /* body-02 */
+  /* pklnx-body-large */
   .tagline {
     margin: 0;
     max-width: 68ch;
-    color: var(--text-secondary);
+    font-size: 17px;
+    line-height: 1.5;
+    letter-spacing: 0;
+    color: var(--pklnx-text-secondary);
     text-wrap: pretty;
   }
 
   /* --- Services ----------------------------------------------------------- */
 
-  .services { display: flex; flex-direction: column; gap: var(--spacing-05); }
+  .services { display: flex; flex-direction: column; gap: var(--pklnx-space-8); }
 
-  /* The design system's prompt style; its smaller step on a phone. */
+  /* The shell prompt, kept as recognition: one small pklnx-code line above
+     its section, the $ in star. */
   .prompt {
     display: flex;
     align-items: baseline;
-    gap: var(--spacing-04);
+    gap: var(--pklnx-space-8);
     margin: 0;
-    font-family: var(--font-mono);
-    font-size: 1.75rem;
-    line-height: 1.28572;
-    font-weight: 600;
+    padding: 0 var(--pklnx-space-16);
+    font-family: var(--pklnx-font-mono);
+    font-size: 13px;
+    line-height: 1.5;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--pklnx-text-secondary);
   }
-  .prompt .sigil { color: var(--star); }
+  .prompt .sigil { color: var(--pklnx-star); }
 
-  @media (max-width: 40rem) {
-    .prompt { font-size: 1.25rem; line-height: 1.4; }
-  }
-
+  /* A Card holding List rows: surface, radius-xl, shadow-card; the rows inset
+     by 6 px so their own radius sits inside the card's. */
   .list {
     display: flex;
     flex-direction: column;
-    padding-left: var(--spacing-06);
-    border-left: 1px solid var(--border-subtle-00);
+    padding: var(--pklnx-space-6);
+    background: var(--pklnx-surface);
+    border-radius: var(--pklnx-radius-xl);
+    box-shadow: var(--pklnx-shadow-card);
   }
 
+  /* A List row (pklnx-row): 8 px 10 px, gap 12 px, radius-m, highlight under
+     the pointer, the 2 px focus ring inside. */
   .service {
     display: flex;
     flex-wrap: wrap;
-    column-gap: var(--spacing-06);
-    row-gap: var(--spacing-02);
-    align-items: baseline;
-    padding: var(--spacing-04);
-    margin-left: calc(-1 * var(--spacing-04));
-    border-bottom: 1px solid var(--border-subtle-00);
-    font-size: 0.875rem;
-    line-height: 1.42857;
+    align-items: center;
+    column-gap: var(--pklnx-space-12);
+    row-gap: var(--pklnx-space-4);
+    min-height: var(--pklnx-size-control);
+    padding: var(--pklnx-space-8) var(--pklnx-space-10);
+    border-radius: var(--pklnx-radius-m);
+    font-size: 14.5px;
+    line-height: 1.45;
+    letter-spacing: 0;
   }
 
-  .service:hover { background: var(--background-hover); }
-
-  /* Name and host are names of machines, so mono (code-02); the role is
-     language, so sans (body-01). */
-  .service .name {
-    min-width: 12ch;
-    font-family: var(--font-mono);
-    font-weight: 600;
-    letter-spacing: 0.32px;
+  @media (max-width: 40rem) {
+    .service { padding: 11px var(--pklnx-space-10); }
   }
 
+  @media (pointer: coarse) {
+    .service { min-height: var(--pklnx-size-control-l); }
+  }
+
+  .service:hover { background: var(--pklnx-highlight); }
+
+  .service:focus-visible { outline-offset: calc(-1 * var(--pklnx-focus-width)); }
+
+  .service .text {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  /* The label is the name of a machine, so Plex Mono at the row's size. */
+  .service .name { font-family: var(--pklnx-font-mono); }
+
+  /* The second line: pklnx-footnote in text-secondary. */
   .service .role {
-    flex: 1 1 12ch;
-    letter-spacing: 0.16px;
-    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--pklnx-text-secondary);
   }
 
+  /* The host where the List draws its count: pklnx-code in accent, the link. */
   .service .host {
     flex: 0 0 auto;
     display: inline-flex;
     align-items: center;
-    gap: var(--spacing-03);
-    font-family: var(--font-mono);
-    letter-spacing: 0.32px;
-    color: var(--link-primary);
+    gap: var(--pklnx-space-6);
+    margin-left: auto;
+    font-family: var(--pklnx-font-mono);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--pklnx-accent);
   }
 
   .service:hover .host {
-    color: var(--link-primary-hover);
     text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   /* Carbon icon (Launch), 16 px next to text, filled in currentColor. */
   .icon {
     flex: none;
-    width: 16px;
-    height: 16px;
+    width: var(--pklnx-size-icon-s);
+    height: var(--pklnx-size-icon-s);
     fill: currentColor;
   }
 
   /* --- Footer ------------------------------------------------------------- */
 
-  /* code-01: the footer only holds the host name. */
+  /* pklnx-code: the footer only holds the host name. */
   footer {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
     flex-wrap: wrap;
-    gap: var(--spacing-06);
-    padding-top: var(--spacing-05);
-    border-top: 1px solid var(--border-subtle-00);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    line-height: 1.33333;
-    letter-spacing: 0.32px;
-    color: var(--text-secondary);
+    gap: var(--pklnx-space-24);
+    padding-top: var(--pklnx-space-16);
+    border-top: 1px solid var(--pklnx-separator);
+    font-family: var(--pklnx-font-mono);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--pklnx-text-secondary);
   }
 </style>
 </head>
 <body>
 
 <header>
+  <!-- The design system's mark (pklnx-mark-dark.svg): three stacked plates,
+       flat in the star colour. -->
   <svg class="mark" viewBox="0 0 64 64" role="img" aria-label="pklnx.space">
-    <path class="ink" d="M5.5 24.5 L5.5 51.5 L58.5 51.5 L58.5 24.5 L51.5 24.5 L51.5 44.5 L12.5 44.5 L12.5 24.5 Z"/>
-    <path class="star" d="M30.2 13 L33.8 13 L37.1 22.9 L47 26.2 L47 29.8 L37.1 33.1 L33.8 43 L30.2 43 L26.9 33.1 L17 29.8 L17 26.2 L26.9 22.9 Z"/>
+    <path class="star" d="M32.54 6.93 L58.54 19.93 A1.2 1.2 0 0 1 58.54 22.07 L32.54 35.07 A1.2 1.2 0 0 1 31.46 35.07 L5.46 22.07 A1.2 1.2 0 0 1 5.46 19.93 L31.46 6.93 A1.2 1.2 0 0 1 32.54 6.93 Z"/>
+    <path class="star" d="M12.08 27.62 L5.46 30.93 A1.2 1.2 0 0 0 5.46 33.07 L31.46 46.07 A1.2 1.2 0 0 0 32.54 46.07 L58.54 33.07 A1.2 1.2 0 0 0 58.54 30.93 L51.92 27.62 L33.43 36.86 A3.2 3.2 0 0 1 30.57 36.86 Z"/>
+    <path class="star" d="M12.08 38.62 L5.46 41.93 A1.2 1.2 0 0 0 5.46 44.07 L31.46 57.07 A1.2 1.2 0 0 0 32.54 57.07 L58.54 44.07 A1.2 1.2 0 0 0 58.54 41.93 L51.92 38.62 L33.43 47.86 A3.2 3.2 0 0 1 30.57 47.86 Z"/>
   </svg>
   <!-- Hidden from assistive technology: it repeats the tagline two rows below
        word for word, and a screen reader would read the line out twice. -->
@@ -302,14 +358,13 @@
 <main>
 
   <section class="hero">
-    <!-- The wordmark: "pklnx", the star as the dot, "space", all inside the
-         space-bar bracket. Paths from the design system's logo files
-         (IBM Plex Mono, converted once); see README. -->
+    <!-- The wordmark: "pklnx", the star as the dot, "space". Paths from the
+         design system's pklnx-wordmark-dark.svg (IBM Plex Mono SemiBold,
+         converted once); see README. -->
     <h1>
-      <svg class="wordmark" viewBox="-28.1 -72 715.4 112.5" role="img" aria-label="pklnx.space">
-        <path class="ink" d="M5.9 -51.6H20.7V-42.2H21.4Q23.3 -46.8 26.9 -49.8Q30.5 -52.8 36.7 -52.8Q41 -52.8 44.55 -51.2Q48.1 -49.6 50.65 -46.3Q53.2 -43 54.65 -37.9Q56.1 -32.8 56.1 -25.8Q56.1 -18.8 54.65 -13.7Q53.2 -8.6 50.65 -5.3Q48.1 -2 44.55 -0.4Q41 1.2 36.7 1.2Q30.5 1.2 26.9 -1.75Q23.3 -4.7 21.4 -9.4H20.7V20H5.9ZM30.3 -10.3Q35.3 -10.3 38 -13.35Q40.7 -16.4 40.7 -21.8V-29.8Q40.7 -35.2 38 -38.25Q35.3 -41.3 30.3 -41.3Q26.4 -41.3 23.55 -39.4Q20.7 -37.5 20.7 -33.4V-18.2Q20.7 -14.1 23.55 -12.2Q26.4 -10.3 30.3 -10.3Z M66.5 -74H81.3V-32H82L88.9 -40.1L99.7 -51.6H116.7L96.7 -31.2L118.8 0H101.2L86.2 -22.8L81.3 -17.9V0H66.5Z M126.8 -11.5H142.6V-62.5H126.8V-74H157.4V-11.5H173.2V0H126.8Z M186.5 0V-51.6H201.3V-42.2H201.9Q202.8 -44.4 204.1 -46.3Q205.4 -48.2 207.25 -49.65Q209.1 -51.1 211.55 -51.95Q214 -52.8 217.1 -52.8Q220.8 -52.8 223.9 -51.55Q227 -50.3 229.2 -47.8Q231.4 -45.3 232.65 -41.7Q233.9 -38.1 233.9 -33.4V0H219.1V-31.4Q219.1 -41.4 210.4 -41.4Q208.7 -41.4 207.05 -40.95Q205.4 -40.5 204.1 -39.55Q202.8 -38.6 202.05 -37.2Q201.3 -35.8 201.3 -33.9V0Z M242.3 0 261.6 -26.2 243.6 -51.6H260.5L266 -43.3L270.2 -36.6H271L275.3 -43.3L280.9 -51.6H296.4L278.4 -27L297.7 0H280.7L274.2 -9.7L269.7 -16.6H268.9L264.5 -9.7L257.9 0Z M390.6 1.2Q382.5 1.2 376.65 -1.55Q370.8 -4.3 366.7 -8.9L372.1 -13.6Q375.8 -9.7 380.2 -7.6Q384.6 -5.5 390.8 -5.5Q396.8 -5.5 400.65 -7.65Q404.5 -9.8 404.5 -14.4Q404.5 -16.4 403.75 -17.75Q403 -19.1 401.7 -19.9Q400.4 -20.7 398.8 -21.15Q397.2 -21.6 395.4 -21.9L387.3 -23.1Q384.6 -23.5 381.45 -24.2Q378.3 -24.9 375.7 -26.45Q373.1 -28 371.35 -30.6Q369.6 -33.2 369.6 -37.4Q369.6 -41.3 371.15 -44.15Q372.7 -47 375.5 -48.95Q378.3 -50.9 382.1 -51.85Q385.9 -52.8 390.4 -52.8Q397.4 -52.8 402.55 -50.6Q407.7 -48.4 411.4 -44.5L406.2 -39.6Q405.3 -40.7 403.95 -41.85Q402.6 -43 400.65 -43.95Q398.7 -44.9 396.1 -45.5Q393.5 -46.1 390.1 -46.1Q384 -46.1 380.75 -44Q377.5 -41.9 377.5 -37.9Q377.5 -35.9 378.25 -34.55Q379 -33.2 380.3 -32.4Q381.6 -31.6 383.25 -31.15Q384.9 -30.7 386.6 -30.4L394.7 -29.2Q397.5 -28.8 400.6 -28.1Q403.7 -27.4 406.3 -25.85Q408.9 -24.3 410.65 -21.7Q412.4 -19.1 412.4 -14.9Q412.4 -7.2 406.45 -3Q400.5 1.2 390.6 1.2Z M429.5 -51.6H437.5V-43.2H437.9Q442.9 -52.8 453.8 -52.8Q463.3 -52.8 468.65 -45.7Q474 -38.6 474 -25.8Q474 -13 468.65 -5.9Q463.3 1.2 453.8 1.2Q442.9 1.2 437.9 -8.4H437.5V20H429.5ZM450.7 -5.9Q457.7 -5.9 461.55 -10.15Q465.4 -14.4 465.4 -21.4V-30.2Q465.4 -37.2 461.55 -41.45Q457.7 -45.7 450.7 -45.7Q448 -45.7 445.6 -45Q443.2 -44.3 441.4 -42.95Q439.6 -41.6 438.55 -39.65Q437.5 -37.7 437.5 -35.1V-16.5Q437.5 -13.9 438.55 -11.95Q439.6 -10 441.4 -8.65Q443.2 -7.3 445.6 -6.6Q448 -5.9 450.7 -5.9Z M529.5 0Q524.8 0 522.8 -2.4Q520.8 -4.8 520.3 -8.4H519.8Q518.1 -3.9 514.35 -1.35Q510.6 1.2 504.3 1.2Q496.2 1.2 491.4 -3Q486.6 -7.2 486.6 -14.5Q486.6 -21.7 491.85 -25.6Q497.1 -29.5 508.8 -29.5H519.8V-34.6Q519.8 -40.3 516.6 -43.15Q513.4 -46 507.5 -46Q502.3 -46 499 -43.95Q495.7 -41.9 493.7 -38.4L488.3 -42.4Q489.3 -44.4 491 -46.3Q492.7 -48.2 495.2 -49.65Q497.7 -51.1 500.9 -51.95Q504.1 -52.8 508 -52.8Q517.1 -52.8 522.45 -48.2Q527.8 -43.6 527.8 -35.4V-7H535V0ZM505.7 -5.5Q508.8 -5.5 511.35 -6.25Q513.9 -7 515.8 -8.25Q517.7 -9.5 518.75 -11.25Q519.8 -13 519.8 -15V-23.5H508.8Q501.6 -23.5 498.3 -21.5Q495 -19.5 495 -15.7V-13.6Q495 -9.6 497.85 -7.55Q500.7 -5.5 505.7 -5.5Z M571.8 1.2Q566.2 1.2 561.85 -0.75Q557.5 -2.7 554.5 -6.2Q551.5 -9.7 549.95 -14.7Q548.4 -19.7 548.4 -25.8Q548.4 -31.9 550 -36.9Q551.6 -41.9 554.6 -45.45Q557.6 -49 561.9 -50.9Q566.2 -52.8 571.7 -52.8Q579.2 -52.8 583.9 -49.5Q588.6 -46.2 590.8 -40.9L584.4 -37.5Q583 -41.5 579.75 -43.7Q576.5 -45.9 571.7 -45.9Q568.2 -45.9 565.45 -44.75Q562.7 -43.6 560.8 -41.5Q558.9 -39.4 557.95 -36.5Q557 -33.6 557 -30.2V-21.4Q557 -18 557.95 -15.1Q558.9 -12.2 560.8 -10.1Q562.7 -8 565.5 -6.85Q568.3 -5.7 571.9 -5.7Q577.1 -5.7 580.5 -8.1Q583.9 -10.5 585.9 -14.7L591.6 -10.8Q589.3 -5.6 584.45 -2.2Q579.6 1.2 571.8 1.2Z M630.9 1.2Q625.3 1.2 620.85 -0.7Q616.4 -2.6 613.25 -6.15Q610.1 -9.7 608.4 -14.65Q606.7 -19.6 606.7 -25.7Q606.7 -31.9 608.45 -36.9Q610.2 -41.9 613.3 -45.45Q616.4 -49 620.75 -50.9Q625.1 -52.8 630.4 -52.8Q635.6 -52.8 639.85 -50.9Q644.1 -49 647.1 -45.65Q650.1 -42.3 651.7 -37.7Q653.3 -33.1 653.3 -27.6V-23.8H615.1V-21.4Q615.1 -18 616.2 -15.1Q617.3 -12.2 619.35 -10.1Q621.4 -8 624.35 -6.85Q627.3 -5.7 630.9 -5.7Q636.1 -5.7 639.9 -8.1Q643.7 -10.5 645.7 -14.7L651.6 -10.7Q649.3 -5.5 643.95 -2.15Q638.6 1.2 630.9 1.2ZM630.4 -46.2Q627.1 -46.2 624.3 -45Q621.5 -43.8 619.45 -41.7Q617.4 -39.6 616.25 -36.75Q615.1 -33.9 615.1 -30.5V-29.8H644.7V-30.9Q644.7 -34.3 643.65 -37.1Q642.6 -39.9 640.75 -41.95Q638.9 -44 636.25 -45.1Q633.6 -46.2 630.4 -46.2Z"/>
-        <path class="star" d="M328.14 -30.96 L331.86 -30.96 L335.26 -20.74 L345.48 -17.34 L345.48 -13.62 L335.26 -10.22 L331.86 0 L328.14 0 L324.74 -10.22 L314.52 -13.62 L314.52 -17.34 L324.74 -20.74 Z"/>
-        <path class="ink" d="M-28.1 -6 L-28.1 40.5 L687.3 40.5 L687.3 -6 L678.8 -6 L678.8 32 L-19.6 32 L-19.6 -6 Z"/>
+      <svg class="wordmark" viewBox="6.9 -74 628.6 94" role="img" aria-label="pklnx.space">
+        <path class="ink" d="M6.9 -51.6H19.7V-42.5H20.4Q22.5 -47.2 26.15 -50Q29.8 -52.8 35.8 -52.8Q40.2 -52.8 43.85 -51.15Q47.5 -49.5 50.1 -46.15Q52.7 -42.8 54.1 -37.7Q55.5 -32.6 55.5 -25.8Q55.5 -19 54.1 -13.9Q52.7 -8.8 50.1 -5.45Q47.5 -2.1 43.85 -0.45Q40.2 1.2 35.8 1.2Q29.8 1.2 26.15 -1.6Q22.5 -4.4 20.4 -9.1H19.7V20H6.9ZM30.4 -9Q36 -9 39.05 -12.4Q42.1 -15.8 42.1 -21.7V-29.9Q42.1 -35.8 39.05 -39.2Q36 -42.6 30.4 -42.6Q26 -42.6 22.85 -40.45Q19.7 -38.3 19.7 -33.9V-17.7Q19.7 -13.3 22.85 -11.15Q26 -9 30.4 -9Z M66.7 -74H79.5V-30.6H80.1L87.6 -38.8L100.3 -51.6H115.2L94.7 -31.3L117.4 0H102.1L85.6 -24L79.5 -18.2V0H66.7Z M125.2 -10.1H141.6V-63.9H125.2V-74H154.4V-10.1H170.9V0H125.2Z M184.5 0V-51.6H197.3V-42.5H197.8Q199.5 -46.7 203.05 -49.75Q206.6 -52.8 212.9 -52.8Q220.5 -52.8 225.25 -47.75Q230 -42.7 230 -33.3V0H217.2V-31.5Q217.2 -42.7 207.5 -42.7Q205.5 -42.7 203.7 -42.2Q201.9 -41.7 200.45 -40.65Q199 -39.6 198.15 -38.1Q197.3 -36.6 197.3 -34.5V0Z M239.4 0 258.7 -26.2 240.5 -51.6H255.2L261.4 -42.5L266.2 -35.3H266.9L271.7 -42.5L277.9 -51.6H291.5L273.3 -26.8L292.6 0H277.8L270.7 -10.4L265.8 -17.7H265.1L260.2 -10.4L253.1 0Z M374.8 1.2Q366.3 1.2 360.1 -1.45Q353.9 -4.1 350.4 -8.6L357.9 -15.4Q361.1 -11.9 365.25 -10Q369.4 -8.1 374.9 -8.1Q379.7 -8.1 382.6 -9.7Q385.5 -11.3 385.5 -14.6Q385.5 -17.4 383.55 -18.4Q381.6 -19.4 378.4 -19.9L370.1 -21.2Q366.9 -21.7 363.85 -22.65Q360.8 -23.6 358.45 -25.3Q356.1 -27 354.7 -29.65Q353.3 -32.3 353.3 -36.1Q353.3 -44.2 359.35 -48.5Q365.4 -52.8 376 -52.8Q383.5 -52.8 388.75 -50.7Q394 -48.6 397.4 -44.8L390.7 -37.4Q388.5 -39.8 384.85 -41.65Q381.2 -43.5 375.6 -43.5Q365.8 -43.5 365.8 -37.4Q365.8 -34.6 367.8 -33.55Q369.8 -32.5 373 -32L381.2 -30.7Q384.5 -30.2 387.55 -29.25Q390.6 -28.3 392.95 -26.6Q395.3 -24.9 396.7 -22.3Q398.1 -19.7 398.1 -15.9Q398.1 -7.9 391.95 -3.35Q385.8 1.2 374.8 1.2Z M410.9 -51.6H423.7V-42.5H424.4Q426.5 -47.2 430.15 -50Q433.8 -52.8 439.8 -52.8Q444.2 -52.8 447.85 -51.15Q451.5 -49.5 454.1 -46.15Q456.7 -42.8 458.1 -37.7Q459.5 -32.6 459.5 -25.8Q459.5 -19 458.1 -13.9Q456.7 -8.8 454.1 -5.45Q451.5 -2.1 447.85 -0.45Q444.2 1.2 439.8 1.2Q433.8 1.2 430.15 -1.6Q426.5 -4.4 424.4 -9.1H423.7V20H410.9ZM434.4 -9Q440 -9 443.05 -12.4Q446.1 -15.8 446.1 -21.7V-29.9Q446.1 -35.8 443.05 -39.2Q440 -42.6 434.4 -42.6Q430 -42.6 426.85 -40.45Q423.7 -38.3 423.7 -33.9V-17.7Q423.7 -13.3 426.85 -11.15Q430 -9 434.4 -9Z M512 0Q507.3 0 504.75 -2.35Q502.2 -4.7 501.7 -8.9H501.2Q499.8 -4.1 495.7 -1.45Q491.6 1.2 485.6 1.2Q477.8 1.2 473.2 -2.9Q468.6 -7 468.6 -14.3Q468.6 -29.9 491.5 -29.9H500.6V-33.3Q500.6 -38.2 498.2 -40.7Q495.8 -43.2 490.4 -43.2Q485.5 -43.2 482.5 -41.3Q479.5 -39.4 477.4 -36.4L470.1 -42.6Q472.5 -46.9 477.85 -49.85Q483.2 -52.8 491.7 -52.8Q501.9 -52.8 507.65 -48.05Q513.4 -43.3 513.4 -33.9V-9.6H519.5V0ZM489.9 -7.6Q494.5 -7.6 497.55 -9.75Q500.6 -11.9 500.6 -15.6V-22.5H491.8Q481.3 -22.5 481.3 -15.9V-13.9Q481.3 -10.8 483.6 -9.2Q485.9 -7.6 489.9 -7.6Z M554 1.2Q548.1 1.2 543.4 -0.7Q538.7 -2.6 535.45 -6.1Q532.2 -9.6 530.45 -14.6Q528.7 -19.6 528.7 -25.8Q528.7 -32 530.45 -37Q532.2 -42 535.45 -45.5Q538.7 -49 543.35 -50.9Q548 -52.8 553.9 -52.8Q562.1 -52.8 567.1 -49.4Q572.1 -46 574.7 -40.4L564.8 -35Q563.4 -38.3 560.85 -40.35Q558.3 -42.4 553.9 -42.4Q548.2 -42.4 545.15 -39.1Q542.1 -35.8 542.1 -30.1V-21.5Q542.1 -15.9 545.15 -12.55Q548.2 -9.2 554.1 -9.2Q558.7 -9.2 561.45 -11.3Q564.2 -13.4 565.9 -16.9L575.5 -11.2Q572.9 -5.7 567.65 -2.25Q562.4 1.2 554 1.2Z M612.2 1.2Q606 1.2 601.2 -0.7Q596.4 -2.6 593.15 -6.1Q589.9 -9.6 588.2 -14.55Q586.5 -19.5 586.5 -25.7Q586.5 -32 588.25 -37Q590 -42 593.2 -45.5Q596.4 -49 600.95 -50.9Q605.5 -52.8 611.2 -52.8Q616.8 -52.8 621.3 -50.95Q625.8 -49.1 628.95 -45.7Q632.1 -42.3 633.8 -37.5Q635.5 -32.7 635.5 -26.9V-22.7H599.3V-21.4Q599.3 -15.8 602.8 -12.35Q606.3 -8.9 612.6 -8.9Q617.4 -8.9 620.85 -10.85Q624.3 -12.8 626.6 -16L633.9 -8.7Q631.1 -4.6 625.75 -1.7Q620.4 1.2 612.2 1.2ZM611.3 -43.4Q605.9 -43.4 602.6 -40Q599.3 -36.6 599.3 -31V-30.3H622.7V-31.2Q622.7 -36.8 619.65 -40.1Q616.6 -43.4 611.3 -43.4Z"/>
+        <path class="star" d="M317.48 -40 L322.52 -40 L327.14 -26.14 L341 -21.52 L341 -16.48 L327.14 -11.86 L322.52 2 L317.48 2 L312.86 -11.86 L299 -16.48 L299 -21.52 L312.86 -26.14 Z"/>
       </svg>
     </h1>
     <p class="tagline">Infrastructure &amp; cloud engineering.</p>
@@ -322,8 +377,10 @@
     </h2>
     <div class="list">
       <a class="service" href="https://hermes.pklnx.space">
-        <span class="name">hermes</span>
-        <span class="role">Mail server</span>
+        <span class="text">
+          <span class="name">hermes</span>
+          <span class="role">Mail server</span>
+        </span>
         <span class="host">hermes.pklnx.space<svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M26,28H6a2.0027,2.0027,0,0,1-2-2V6A2.0027,2.0027,0,0,1,6,4H16V6H6V26H26V16h2V26A2.0027,2.0027,0,0,1,26,28Z"/><path d="M20 2 20 4 26.586 4 18 12.586 19.414 14 28 5.414 28 12 30 12 30 2 20 2z"/></svg></span>
       </a>
     </div>
